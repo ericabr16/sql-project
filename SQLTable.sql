@@ -129,6 +129,44 @@ MODIFY Prod_desc VARCHAR(50) NOT NULL;
 
 SELECT * FROM PRODUCT WHERE Disc_perc!=0 ORDER BY Disc_perc DESC;
 
+EXPLAIN SELECT * FROM PRODUCT WHERE Disc_perc != 0 ORDER BY Disc_perc DESC;
+CREATE INDEX idx_product_disc_perc ON PRODUCT(Disc_perc);
+EXPLAIN SELECT * FROM PRODUCT FORCE INDEX (idx_product_disc_perc) WHERE Disc_perc != 0 ORDER BY Disc_perc DESC;
+
+
+SELECT Prod_name, Prod_desc, Retail_price, Avg_rating
+FROM PRODUCT
+WHERE Avg_rating > 4.5
+ORDER BY Avg_rating DESC;
+
+EXPLAIN
+SELECT Prod_name, Prod_desc, Retail_price, Avg_rating
+FROM PRODUCT
+WHERE Avg_rating > 4.5
+ORDER BY Avg_rating DESC;
+
+CREATE INDEX idx_product_avg_rating ON PRODUCT (Avg_rating);
+
+EXPLAIN
+SELECT Prod_name, Prod_desc, Retail_price, Avg_rating
+FROM PRODUCT
+WHERE Avg_rating > 4.5
+ORDER BY Avg_rating DESC;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     
